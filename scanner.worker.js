@@ -63,7 +63,10 @@ async function handleScan({ id, bitmap, settings }) {
     const meta = { width: out.imageData.width, height: out.imageData.height, corners: out.corners || null, usedFallback: !!out.usedFallback, ms: out.ms };
     self.postMessage({ type: 'result', id, original, result, thumb, meta });
   } catch (err) {
-    self.postMessage({ type: 'error', id, message: String(err && err.message || err) });
+    // OpenCV C++ exceptions arrive as a bare pointer number; turn them into a readable message.
+    let message = String(err && err.message || err);
+    if (typeof err === 'number' && cv && cv.exceptionFromPtr) { try { message = cv.exceptionFromPtr(err).msg; } catch (_) {} }
+    self.postMessage({ type: 'error', id, message });
   } finally {
     if (bitmap) { try { bitmap.close(); } catch (_) {} }
     if (DEBUG_HEAP && cv && cv.HEAPU8) self.postMessage({ type: 'heap', bytes: cv.HEAPU8.buffer.byteLength });
