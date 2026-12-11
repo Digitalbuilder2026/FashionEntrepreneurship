@@ -31,7 +31,8 @@ a { color: var(--accent); }
   padding: 6px 12px; border-radius: var(--radius);
   background: var(--solid-nav);
 }
-#toolbar .brand { font-size: 1.1rem; margin: 0; }
+#toolbar .brand { font-size: 1.1rem; font-weight: 700; line-height: 1.2; margin: 0; }
+.actions label.button:has(+ input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 #toolbar .brand a { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; min-height: var(--target); }
 #toolbar nav { display: flex; flex-wrap: wrap; gap: 4px; }
 #toolbar nav a {
@@ -39,6 +40,7 @@ a { color: var(--accent); }
   border-radius: var(--radius-pill); color: var(--text); text-decoration: none; font-weight: 600; font-size: .95rem;
 }
 #toolbar nav a:hover, #toolbar nav a[aria-current="page"] { background: rgb(128 128 128 / .18); }
+#toolbar nav a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   #toolbar.glass {
     background: var(--glass-bg);
