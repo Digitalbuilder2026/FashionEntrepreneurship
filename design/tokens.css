@@ -1,0 +1,46 @@
+/* Design tokens. Light default, dark via prefers-color-scheme. System fonts only. */
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --bg: #f5f5f7;
+  --surface: #ffffff;          /* content layer: sketch + cards, never glass */
+  --text: #1d1d1f;
+  --text-2: #515154;           /* 7.9:1 on --surface */
+  --line: #d2d2d7;
+  --accent: #0a5fd8;           /* fill; white text 5.77:1 */
+  --on-accent: #ffffff;
+  --focus: #0a5fd8;
+  --danger: #b3261e;           /* 6.5:1 on --surface */
+  --danger-bg: #fdecea;
+  --danger-text: #8c1d18;
+  --info-bg: #eaf2fe;
+  --solid-nav: #f5f5f7;        /* solid fallback for glass */
+  --glass-bg: rgb(255 255 255 / .72);
+  --glass-blur: blur(20px) saturate(180%);
+  --glass-border: rgb(255 255 255 / .6);
+  --shadow: 0 8px 24px rgb(0 0 0 / .12);
+  --radius: 18px;
+  --radius-pill: 999px;
+  --target: 44px;
+  --gap: 16px;
+  --measure: 70ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #f5f5f7;
+    --text-2: #aeaeb2;         /* 7.9:1 on --surface */
+    --line: #3a3a3c;
+    --accent: #0a5fd8;
+    --focus: #6cb0ff;
+    --danger: #ff8a80;
+    --danger-bg: #3a1614;
+    --danger-text: #ffb4ab;
+    --info-bg: #14263f;
+    --solid-nav: #1c1c1e;
+    --glass-bg: rgb(28 28 30 / .72);
+    --glass-border: rgb(255 255 255 / .18);
+    --shadow: 0 8px 24px rgb(0 0 0 / .5);
+  }
+}
