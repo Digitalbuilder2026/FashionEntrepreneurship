@@ -12,7 +12,7 @@ const COPY = {
   fatal: "The scanner didn't start. Check your connection, then try again.",
   blocked: 'Close other Sketch-to-Clean tabs to finish updating.',
 };
-const STAGES = { decode: 'Reading the photo…', edges: 'Finding the page…', warp: 'Straightening the page…', threshold: 'Cleaning the lines…', encode: 'Almost done…' };
+const STAGES = { decode: 'Reading the photo…', edges: 'Finding the page…', warp: 'Straightening the page…', threshold: 'Cleaning the lines…', clean: 'Cleaning the lines…', encode: 'Almost done…' };
 
 let current = null;            // { original, result, thumb, meta, name }
 const urls = new Set();        // object URLs to revoke
