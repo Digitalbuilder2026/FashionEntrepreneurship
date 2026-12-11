@@ -1,6 +1,6 @@
 # docs — Sketch-to-Clean (Computer Vision Final) knowledge base
 
-Context for the agent team that will build **Sketch-to-Clean**: a browser app that turns a phone photo of a fashion sketch into clean, flattened black-on-white line art. It is tool idea #3 in [15-tool-ideas.md](15-tool-ideas.md).
+Context for the agent team that will build **Sketch-to-Clean**: a browser app that turns a phone photo of a fashion sketch into clean, flattened black-on-white line art.
 
 **Hard constraints (from the assignment):** runs 100% in the browser (OpenCV.js = OpenCV compiled to WebAssembly) · photos never leave the device · data saved in IndexedDB · deployed on **Netlify as a static site** · at least 3 CV techniques from at least 2 groups · a "How it works" page with a 20-image test set and 2 failure cases · public GitHub README.
 
@@ -28,7 +28,6 @@ Browser tab (Netlify static site, HTTPS)
 | [expert-roster.md](expert-roster.md) | The 11-agent team, skill matrix, and the cost-aware task board (T0–T10) | before creating or briefing any agent |
 | [../CLAUDE.md](../CLAUDE.md) · `.claude/agents/` · `.claude/skills/` | The built team: 11 subagents, 22 skills, cost-capped settings | running the team |
 | `../knowledge/<agent>/` | Each agent's own brain: sourced notes from the official docs + worked examples that were run and pass (≤300 lines per agent, README index in each) | briefing an expert, or checking what good looks like |
-| [15-tool-ideas.md](15-tool-ideas.md) | The 15 course tool ideas and ModaGPT positioning | need product context |
 
 ## Three rules every agent must follow
 
