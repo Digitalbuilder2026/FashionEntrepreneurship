@@ -21,6 +21,9 @@ Turn a phone photo of a fashion sketch into clean, flattened black-on-white line
 ## Themes
 Pick a look from the **Theme** menu in the toolbar: Default, Atelier, Runway Noir, Tech Pack, Moodboard or Editorial. The choice is remembered on this device (Reset app data returns to Default). Themes are pure CSS in `css/themes.css` (system fonts, no images); `js/theme.js` applies the saved theme before the page draws. Test: `node tests/themes.js`.
 
+## Languages
+The app screen is available in English (default), Español, Italiano, Français, Português and Русский. On a first visit it opens in the browser's language if it is one of these, otherwise English; a choice from the **Language** menu is remembered on this device. Strings live in `i18n/<lang>.json` (one small file per language, loaded only when chosen) and `js/i18n.js` applies them. The How it works and Resources pages are in English (their menus are translated). Translations were AI-written: have a native speaker review them before a public demo. Test: `node tests/i18n.js`.
+
 ## Privacy
 
 No uploads, no accounts, no tracking. Photos are processed and stored only in your browser. **Reset app data** on the main page deletes everything.
