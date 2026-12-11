@@ -52,12 +52,13 @@ netlify.toml                 ← optional: publish dir, headers, no build comman
 /js/*
   Cache-Control: public, max-age=0, must-revalidate
 
-# Optional security headers. If you add a CSP, wasm needs 'wasm-unsafe-eval'
+# Security headers. The CSP needs 'wasm-unsafe-eval' AND 'unsafe-eval' (opencv.js embind uses new Function).
+# Shipped config: see netlify.toml (headers live only there).
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(self)
-#  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; worker-src 'self'; connect-src 'self'
+#  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; img-src 'self' blob: data:; worker-src 'self'; connect-src 'self'
 ```
 
 Facts (Netlify docs):
