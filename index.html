@@ -23,7 +23,7 @@
   <main id="main">
     <section id="capture" aria-labelledby="capture-title">
       <h2 id="capture-title">Turn a sketch into clean line art</h2>
-      <p class="lede">Photograph a sketchbook page. We find the page, straighten it and clean the lines — on this device.</p>
+      <p class="lede">Photograph a sketchbook page. It's straightened and cleaned on this device.</p>
       <div class="actions">
         <label class="button primary" for="file-take">Take photo</label>
         <input id="file-take" class="visually-hidden" type="file" accept="image/*" capture="environment">
@@ -35,12 +35,12 @@
 
     <div id="status" role="status" aria-live="polite">
       <span class="spinner" aria-hidden="true"></span>
-      <span id="status-text">Getting the scanner ready…</span>
+      <span id="status-text">Loading the vision engine… first visit only.</span>
       <button id="retry" class="button" type="button" hidden>Try again</button>
     </div>
 
     <section id="review" aria-labelledby="review-title" hidden>
-      <h2 id="review-title">Your clean line art</h2>
+      <h2 id="review-title" tabindex="-1">Clean line art</h2>
       <div class="compare">
         <figure><img id="img-before" alt="Original photo"><figcaption>Before</figcaption></figure>
         <figure><img id="img-after" alt="Cleaned line art"><figcaption>After</figcaption></figure>
@@ -49,7 +49,7 @@
       <label for="scan-name">Name</label>
       <input id="scan-name" type="text" autocomplete="off" maxlength="80">
       <div class="actions">
-        <button id="save" class="button primary" type="button">Save to Library</button>
+        <button id="save" class="button primary" type="button">Save scan</button>
         <a id="download" class="button" download="sketch.png">Download PNG</a>
         <button id="again" class="button" type="button">Scan another</button>
       </div>
@@ -57,7 +57,7 @@
 
     <section id="library" aria-labelledby="library-title">
       <h2 id="library-title">Library</h2>
-      <p id="library-empty" class="note">Scans you save appear here. They stay on this device.</p>
+      <div id="library-empty"><p class="note">No scans yet. Scans you save stay on this device.</p><a class="button primary" href="#capture">Scan a sketch</a></div>
       <ul id="library-grid" class="grid"></ul>
     </section>
 

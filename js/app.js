@@ -4,13 +4,13 @@ import * as db from './db.js';
 
 const $ = (id) => document.getElementById(id);
 const COPY = {
-  'loading-cv': 'Getting the scanner ready…',
-  ready: 'Ready. Take or choose a photo of your sketch.',
-  working: 'Cleaning your sketch…',
+  'loading-cv': 'Loading the vision engine… first visit only.',
+  ready: 'Ready. Take or choose a photo of a sketch.',
+  working: 'Cleaning the sketch…',
   done: 'Done. Check the result, then save it.',
-  error: "We couldn't clean that photo. Try another one with the whole page in view.",
+  error: "Couldn't clean that photo. Try one with the whole page in view.",
   fatal: "The scanner didn't start. Check your connection, then try again.",
-  blocked: 'Close other Sketch-to-Clean tabs to finish updating.',
+  blocked: 'Sketch-to-Clean is open in another tab. Close it to continue.',
 };
 const STAGES = { decode: 'Reading the photo…', edges: 'Finding the page…', warp: 'Straightening the page…', threshold: 'Cleaning the lines…', clean: 'Cleaning the lines…', encode: 'Almost done…' };
 
@@ -33,7 +33,7 @@ const scanner = createScanner({ debug: new URLSearchParams(location.search).get(
 async function boot() {
   setState('loading-cv');
   try { await scanner.ready(); setState('ready'); }
-  catch (e) { console.warn(e); setState('fatal'); }
+  catch (e) { console.warn(e); setState('fatal'); $('retry').focus(); }
 }
 
 async function scanBlob(blob, name) {
@@ -44,6 +44,7 @@ async function scanBlob(blob, name) {
     current = { ...out, name };
     showReview();
     setState('done');
+    $('review-title').focus({ preventScroll: true });
   } catch (e) {
     console.warn(e);
     setState('error', e?.message === 'timeout' ? 'That took too long. Try a smaller photo.' : COPY.error);
@@ -59,9 +60,9 @@ function showReview() {
   $('scan-name').value = current.name;
   const note = $('review-note');
   note.hidden = !current.meta?.usedFallback;
-  note.textContent = "We couldn't find the page edges, so we cleaned the whole photo. For a straighter result, shoot on a darker surface.";
+  note.textContent = "Couldn't find the page edges, so the whole photo was used. Try a darker surface.";
   $('save').disabled = false;
-  $('save').textContent = 'Save to Library';
+  $('save').textContent = 'Save scan';
   $('review').hidden = false;
   $('review').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
@@ -79,7 +80,7 @@ $('sample').addEventListener('click', async () => {
   scanBlob(await res.blob(), `Sample sketch ${n}`);
 });
 $('retry').addEventListener('click', () => { scanner.restart(); boot(); });
-$('again').addEventListener('click', () => { $('review').hidden = true; revokeAll(); current = null; setState('ready'); $('capture').scrollIntoView(); });
+$('again').addEventListener('click', () => { $('review').hidden = true; revokeAll(); current = null; setState('ready'); $('capture').scrollIntoView(); $('file-take').focus(); });
 
 $('save').addEventListener('click', async () => {
   if (!current) return;
@@ -88,10 +89,11 @@ $('save').addEventListener('click', async () => {
   try {
     await db.addScan({ name, createdAt: Date.now(), original: current.original, result: current.result, thumb: current.thumb, meta: current.meta });
     $('save').textContent = 'Saved';
+    $('status-text').textContent = 'Saved.';
     await renderLibrary();
   } catch (e) {
     console.warn(e); $('save').disabled = false;
-    setState('error', e?.name === 'QuotaExceededError' ? 'Storage is full. Delete some scans, then try again.' : "Couldn't save. Try again.");
+    setState('error', e?.name === 'QuotaExceededError' ? 'Not enough space to save. Delete old scans, then try again.' : "Couldn't save. Try again.");
   }
 });
 
@@ -111,7 +113,7 @@ async function renderLibrary() {
     const time = document.createElement('time'); time.dateTime = new Date(s.createdAt).toISOString(); time.textContent = fmt.format(s.createdAt);
     const open = document.createElement('button'); open.className = 'button'; open.type = 'button'; open.textContent = 'Open';
     open.setAttribute('aria-label', `Open ${s.name}`);
-    open.onclick = async () => { const full = await db.getScan(s.id); current = { ...full }; showReview(); $('save').disabled = true; $('save').textContent = 'Saved'; setState('done'); };
+    open.onclick = async () => { const full = await db.getScan(s.id); current = { ...full }; showReview(); $('save').disabled = true; $('save').textContent = 'Saved'; setState('done'); $('review-title').focus({ preventScroll: true }); };
     const del = document.createElement('button'); del.className = 'button destructive'; del.type = 'button'; del.textContent = 'Delete';
     del.setAttribute('aria-label', `Delete ${s.name}`);
     del.onclick = async () => { if (confirm(`Delete “${s.name}”? This can't be undone.`)) { await db.deleteScan(s.id); renderLibrary(); } };
@@ -131,6 +133,6 @@ $('reset').addEventListener('click', async () => {
 
 db.openDB({
   onBlocked: () => setState('error', COPY.blocked),
-  onVersionChange: () => setState('error', 'A newer version of the app is open in another tab. Reload this page.'),
-}).then(renderLibrary).catch((e) => { console.warn(e); $('library-empty').textContent = "Your library couldn't be opened. Try Reset app data below."; });
+  onVersionChange: () => setState('error', 'Sketch-to-Clean was updated in another tab. Reload this page.'),
+}).then(renderLibrary).catch((e) => { console.warn(e); $('library-empty').querySelector('p').textContent = "Couldn't open the library. Try Reset app data below."; });
 boot();
