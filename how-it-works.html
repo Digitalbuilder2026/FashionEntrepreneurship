@@ -24,27 +24,28 @@
     <p>You photograph a sketchbook page. The app finds the page, straightens it and turns the paper white and the lines black. Everything happens on your device. Your photos are never uploaded.</p>
 
     <h2>The tools underneath</h2>
-    <h3>OpenCV.js</h3>
-    <p>OpenCV is a well-known free library for working with images. OpenCV.js is OpenCV compiled to WebAssembly so it can run in a web page.</p>
-    <h3>WebAssembly</h3>
-    <p>WebAssembly is a compact program format that browsers run at close to native speed. That is why a phone can do this work without a server.</p>
-    <h3>Web Worker</h3>
-    <p>A Web Worker is a second thread in the browser. The image work runs there, so buttons and scrolling never freeze while a scan is processed. The page itself never calls OpenCV.</p>
+    <h3>What does the image work</h3>
+    <p>OpenCV is a well-known free library for working with images. This app uses a version of it that has been converted to run inside a web page.</p>
+    <h3>Why it's fast</h3>
+    <p>That version is built with WebAssembly, a compact program format that browsers run very quickly. A phone can do this work without sending anything to a server.</p>
+    <h3>Why the page never freezes</h3>
+    <p>The image work runs in a Web Worker, a helper that runs in the background. Buttons and scrolling keep working while a scan is processed.</p>
 
     <h2>The four steps</h2>
     <ol>
-      <li><strong>Find the edges (Canny).</strong> Blur the photo a little, then mark every place where brightness changes sharply. Course group A (threshold, blur, Canny). Lives in <code>js/pipeline.js</code>.</li>
-      <li><strong>Find the page (contours).</strong> Trace the outlines and pick the biggest one with four corners. If none is found, the whole photo is used and you are told. Course group B (contours, perspective). Lives in <code>js/pipeline.js</code>.</li>
-      <li><strong>Flatten it (perspective warp).</strong> Stretch the four corners to a straight rectangle, as if the page was photographed from directly above. Course group B. Lives in <code>js/pipeline.js</code>.</li>
-      <li><strong>Clean it (adaptive threshold).</strong> Decide pixel by pixel whether it is ink or paper, using the light in its neighbourhood. Shadows fade and lines stay dark. Course group A. Lives in <code>js/pipeline.js</code>.</li>
+      <li><strong>Find the edges.</strong> The app blurs the photo a little, then marks every place where brightness changes sharply.</li>
+      <li><strong>Find the page.</strong> It traces the outlines and picks the biggest one with four corners. If it finds none, it uses the whole photo and tells you.</li>
+      <li><strong>Straighten it.</strong> It stretches the four corners into a straight rectangle, as if the page was photographed from directly above.</li>
+      <li><strong>Clean it.</strong> It decides pixel by pixel whether it is ink or paper, using the light around it. Shadows fade and lines stay dark.</li>
     </ol>
-    <p>The worker that runs these steps is <code>scanner.worker.js</code>. The page talks to it through <code>js/scanner-client.js</code>.</p>
+    <p><strong>For developers:</strong> the steps are Canny edges (course group A), contours (group B), perspective warp (group B) and adaptive threshold (group A), all in <code>js/pipeline.js</code>. The worker is <code>scanner.worker.js</code>, reached through <code>js/scanner-client.js</code>.</p>
 
-    <h2>Your library</h2>
-    <p>IndexedDB is a small database built into your browser. Saved scans are stored there, on this device only, and they are still there after you refresh or close the page (<code>js/db.js</code>). If the app ever gets stuck, use <strong>Reset app data</strong> on the main page. It deletes every saved scan on this device.</p>
+    <h2>Where your scans are kept</h2>
+    <p>Saved scans live in a small database in your browser (IndexedDB), on this device only. They are still there after you refresh or close the page. If the app ever gets stuck, use <strong>Reset app data</strong> on the main page. It deletes every saved scan on this device.</p>
+    <p><strong>For developers:</strong> <code>js/db.js</code>.</p>
 
-    <h2 id="results">Test results — coming in the evaluation task</h2>
-    <p>The 20-image test table and two failure cases will appear here once the tests have run. No numbers are shown until then.</p>
+    <h2 id="results">Test results</h2>
+    <p>Coming soon.</p>
     <p>The built-in sample images are synthetic (made by a script), not photos of real sketchbooks.</p>
 
     <p><a href="./">Back to the app</a></p>
