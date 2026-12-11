@@ -1,0 +1,33 @@
+{
+  "agent": "orchestrator",
+  "model": "sonnet",
+  "advisorModel": "opus",
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "1",
+    "CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "3"
+  },
+  "skillOverrides": {
+    "accessibility-wcag": "name-only",
+    "agent-token-economy": "name-only",
+    "apple-hig-interaction": "name-only",
+    "browser-test-automation": "name-only",
+    "camera-image-input": "name-only",
+    "cv-pipeline-design": "name-only",
+    "devtools-recovery": "name-only",
+    "evaluation-writing": "name-only",
+    "indexeddb-engineering": "name-only",
+    "liquid-glass-web": "name-only",
+    "netlify-static-hosting": "name-only",
+    "opencv-js-mats": "name-only",
+    "performance-budgets": "name-only",
+    "planning-delegation": "name-only",
+    "privacy-by-design": "name-only",
+    "research-with-citations": "name-only",
+    "storage-quota-persistence": "name-only",
+    "team-protocol": "name-only",
+    "ux-writing": "name-only",
+    "vanilla-js-no-build": "name-only",
+    "wasm-runtime": "name-only",
+    "web-worker-messaging": "name-only"
+  }
+}
