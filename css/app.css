@@ -146,3 +146,6 @@ main.article { max-width: 760px; }
 .article table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
 .article th, .article td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .article th { color: var(--text-2); font-size: .9rem; }
+
+/* Keep scrolled-to sections clear of the sticky toolbar (two rows on phones). */
+section[id], #status { scroll-margin-top: 8rem; }

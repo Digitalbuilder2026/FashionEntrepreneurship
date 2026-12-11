@@ -45,8 +45,9 @@
   function run(cv, imageData, settings) {
     var t0 = Date.now();
     var o = settings || {};
-    var maxSide = o.maxSide || 1600, blockSize = o.blockSize || 25, C = o.C == null ? 12 : o.C;
+    var maxSide = Math.min(3000, o.maxSide || 1600), blockSize = Math.max(3, Math.round(o.blockSize || 25)), C = o.C == null ? 12 : o.C;
     if (blockSize % 2 === 0) blockSize += 1;
+    if (imageData.width * imageData.height > 16e6) throw new Error('Image too large (' + imageData.width + 'x' + imageData.height + '); limit is 16 megapixels');
     var flatten = o.flatten !== false;
     var src = null, gray = null, small = null, flat = null, clean = null, rgba = null;
     var srcPts = null, dstPts = null, M = null;
@@ -55,6 +56,7 @@
       src = cv.matFromImageData(imageData);
       gray = new cv.Mat();
       cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+      src.delete(); src = null; // RGBA copy no longer needed
       var w = gray.cols, h = gray.rows;
 
       if (flatten) {
@@ -93,7 +95,7 @@
       if (typeof ImageData !== 'undefined') out = new ImageData(out.data, out.width, out.height);
       return { imageData: out, corners: corners, usedFallback: usedFallback, ms: Date.now() - t0 };
     } finally {
-      [src, gray, small, flat, clean, rgba, srcPts, dstPts, M].forEach(function (m) { if (m) m.delete(); });
+      [src, gray, small, flat, clean, rgba, srcPts, dstPts, M].forEach(function (m) { try { if (m) m.delete(); } catch (e) { /* keep deleting the rest */ } });
     }
   }
 

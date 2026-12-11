@@ -1,1 +1,46 @@
-# FashionEntrepreneurship
+# Sketch-to-Clean
+
+Turn a phone photo of a fashion sketch into clean, flattened black-on-white line art. It runs in your browser with OpenCV.js; photos never leave your device.
+
+**Who it is for:** fashion students and designers who photograph sketchbook pages for portfolios.
+
+- Live site: add the Netlify URL here after the first deploy
+- [How it works](how-it-works.html) · [Resources](resources.html) · [Project docs](docs/README.md)
+
+## Techniques and where they live
+
+| Technique | What it does | Course group | File |
+|---|---|---|---|
+| Gaussian blur + Canny edges | Smooths the photo, then finds edges | A | [js/pipeline.js](js/pipeline.js) |
+| Contours + approxPolyDP | Finds the 4-corner page outline | B | [js/pipeline.js](js/pipeline.js) |
+| Perspective warp | Straightens the page into a rectangle | B | [js/pipeline.js](js/pipeline.js) |
+| Adaptive threshold | Black lines on white paper | A | [js/pipeline.js](js/pipeline.js) |
+| Web Worker | Runs OpenCV off the main thread | - | [scanner.worker.js](scanner.worker.js), [js/scanner-client.js](js/scanner-client.js) |
+| IndexedDB | Saves the library on this device | - | [js/db.js](js/db.js) |
+
+## Privacy
+
+No uploads, no accounts, no tracking. Photos are processed and stored only in your browser. **Reset app data** on the main page deletes everything.
+
+## Run locally
+
+```
+node tests/serve-netlify.js 8888     # applies the production headers from netlify.toml
+python3 -m http.server 8888          # plain static server, no headers
+```
+
+Open http://localhost:8888.
+
+## Deploy to Netlify
+
+1. Push the repo to GitHub, then in Netlify choose Add new site, Import an existing project, and pick the repo.
+2. Publish directory: `.` Build command: leave empty. (`netlify.toml` already says this.)
+3. Or drag the project folder onto Netlify's manual deploy page.
+
+## Notes
+
+- `vendor/opencv/4.12.0/opencv.js` is about 10.9 MB, just over Netlify's 10 MB guidance. It works in practice. Fallback: a smaller custom OpenCV.js build.
+- The Content-Security-Policy needs `'unsafe-eval'` because opencv.js (embind) uses `new Function`.
+- The `.wasm` Content-Type header is future-proofing: it only matters if opencv.js is split into a separate `.wasm` file.
+- The images in `samples/` are SYNTHETIC (made by `tests/fixtures/make-samples.js`), not real sketchbook photos.
+- Test results will be reported on the How it works page after the evaluation task.
