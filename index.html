@@ -9,20 +9,21 @@
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/themes.css">
   <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
-<body data-state="loading-cv">
-  <a class="skip-link" href="#main">Skip to content</a>
+<body data-state="loading-cv" data-i18n-title="doc.title">
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
   <header id="toolbar" class="glass">
     <p class="brand"><a href="./">Sketch-to-Clean</a></p>
     <nav aria-label="Main">
-      <a href="#library">Library</a>
-      <a href="how-it-works.html">How it works</a>
-      <a href="resources.html">Resources</a>
+      <a href="#library" data-i18n="nav.library">Library</a>
+      <a href="how-it-works.html" data-i18n="nav.how">How it works</a>
+      <a href="resources.html" data-i18n="nav.resources">Resources</a>
       <label class="theme-picker">
-        <span>Theme</span>
+        <span data-i18n="nav.theme">Theme</span>
         <select id="theme" name="theme">
-          <option value="default">Default</option>
+          <option value="default" data-i18n="theme.default">Default</option>
           <option value="atelier">Atelier</option>
           <option value="noir">Runway Noir</option>
           <option value="techpack">Tech Pack</option>
@@ -30,60 +31,71 @@
           <option value="editorial">Editorial</option>
         </select>
       </label>
+      <label class="theme-picker">
+        <span data-i18n="nav.language">Language</span>
+        <select id="lang" name="lang">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </label>
     </nav>
   </header>
 
   <main id="main">
     <section id="capture" aria-labelledby="capture-title">
-      <h1 id="capture-title">Turn a sketch into clean line art</h1>
-      <p class="lede">Photograph a sketchbook page. It's straightened and cleaned on this device.</p>
+      <h1 id="capture-title" data-i18n="capture.title">Turn a sketch into clean line art</h1>
+      <p class="lede" data-i18n="capture.lede">Photograph a sketchbook page. It's straightened and cleaned on this device.</p>
       <div class="actions">
-        <label class="button primary" for="file-take">Take photo</label>
+        <label class="button primary" for="file-take" data-i18n="capture.take">Take photo</label>
         <input id="file-take" class="visually-hidden" type="file" accept="image/*" capture="environment">
-        <label class="button" for="file-choose">Choose photo</label>
+        <label class="button" for="file-choose" data-i18n="capture.choose">Choose photo</label>
         <input id="file-choose" class="visually-hidden" type="file" accept="image/*">
-        <button id="sample" class="button" type="button">Try a sample</button>
+        <button id="sample" class="button" type="button" data-i18n="capture.sample">Try a sample</button>
       </div>
     </section>
 
     <div id="status" role="status" aria-live="polite">
       <span class="spinner" aria-hidden="true"></span>
       <span id="status-text">Loading the vision engine… first visit only.</span>
-      <button id="retry" class="button" type="button" hidden>Try again</button>
+      <button id="retry" class="button" type="button" hidden data-i18n="status.retry">Try again</button>
     </div>
 
     <section id="review" aria-labelledby="review-title" hidden>
-      <h2 id="review-title" tabindex="-1">Clean line art</h2>
+      <h2 id="review-title" tabindex="-1" data-i18n="review.title">Clean line art</h2>
       <div class="compare">
-        <figure><img id="img-before" alt="Original photo"><figcaption>Before</figcaption></figure>
-        <figure><img id="img-after" alt="Cleaned line art"><figcaption>After</figcaption></figure>
+        <figure><img id="img-before" alt="Original photo" data-i18n-attr="alt:review.beforeAlt"><figcaption data-i18n="review.before">Before</figcaption></figure>
+        <figure><img id="img-after" alt="Cleaned line art" data-i18n-attr="alt:review.afterAlt"><figcaption data-i18n="review.after">After</figcaption></figure>
       </div>
       <p id="review-note" class="note" hidden></p>
-      <label for="scan-name">Name</label>
+      <label for="scan-name" data-i18n="review.name">Name</label>
       <input id="scan-name" type="text" autocomplete="off" maxlength="80">
       <div class="actions">
         <button id="save" class="button primary" type="button">Save scan</button>
-        <a id="download" class="button" download="sketch.png">Download PNG</a>
-        <button id="again" class="button" type="button">Scan another</button>
+        <a id="download" class="button" download="sketch.png" data-i18n="review.download">Download PNG</a>
+        <button id="again" class="button" type="button" data-i18n="review.again">Scan another</button>
       </div>
     </section>
 
     <section id="library" aria-labelledby="library-title">
-      <h2 id="library-title">Library</h2>
-      <div id="library-empty"><p class="note">No scans yet. Scans you save stay on this device.</p><a class="button primary" href="#capture">Scan a sketch</a></div>
+      <h2 id="library-title" data-i18n="library.title">Library</h2>
+      <div id="library-empty"><p class="note" data-i18n="library.empty">No scans yet. Scans you save stay on this device.</p><a class="button primary" href="#capture" data-i18n="library.scan">Scan a sketch</a></div>
       <ul id="library-grid" class="grid"></ul>
     </section>
 
     <section id="settings" aria-labelledby="settings-title">
-      <h2 id="settings-title">Trouble?</h2>
-      <p class="note">If the app gets stuck, reset it. This deletes every saved scan on this device.</p>
-      <button id="reset" class="button destructive" type="button">Reset app data</button>
+      <h2 id="settings-title" data-i18n="settings.title">Trouble?</h2>
+      <p class="note" data-i18n="settings.note">If the app gets stuck, reset it. This deletes every saved scan on this device.</p>
+      <button id="reset" class="button destructive" type="button" data-i18n="settings.reset">Reset app data</button>
       <p id="storage-note" class="note"></p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Runs entirely in your browser with OpenCV.js. No uploads, no tracking.</p>
+    <p data-i18n="footer.note">Runs entirely in your browser with OpenCV.js. No uploads, no tracking.</p>
   </footer>
 </body>
 </html>

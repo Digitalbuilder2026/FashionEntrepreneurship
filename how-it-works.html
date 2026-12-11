@@ -9,19 +9,20 @@
   <link rel="stylesheet" href="css/app.css">
   <link rel="stylesheet" href="css/themes.css">
   <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
   <header id="toolbar" class="glass">
     <p class="brand"><a href="./">Sketch-to-Clean</a></p>
     <nav aria-label="Main">
-      <a href="./#library">Library</a>
-      <a href="how-it-works.html" aria-current="page">How it works</a>
-      <a href="resources.html">Resources</a>
+      <a href="./#library" data-i18n="nav.library">Library</a>
+      <a href="how-it-works.html" aria-current="page" data-i18n="nav.how">How it works</a>
+      <a href="resources.html" data-i18n="nav.resources">Resources</a>
       <label class="theme-picker">
-        <span>Theme</span>
+        <span data-i18n="nav.theme">Theme</span>
         <select id="theme" name="theme">
-          <option value="default">Default</option>
+          <option value="default" data-i18n="theme.default">Default</option>
           <option value="atelier">Atelier</option>
           <option value="noir">Runway Noir</option>
           <option value="techpack">Tech Pack</option>
@@ -29,10 +30,21 @@
           <option value="editorial">Editorial</option>
         </select>
       </label>
+      <label class="theme-picker">
+        <span data-i18n="nav.language">Language</span>
+        <select id="lang" name="lang">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </label>
     </nav>
   </header>
 
-  <main id="main" class="article">
+  <main lang="en" id="main" class="article">
     <h1>How it works</h1>
     <p>You photograph a sketchbook page. The app finds the page, straightens it and turns the paper white and the lines black. Everything happens on your device. Your photos are never uploaded.</p>
 
@@ -65,7 +77,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Runs entirely in your browser with OpenCV.js. No uploads, no tracking.</p>
+    <p data-i18n="footer.note">Runs entirely in your browser with OpenCV.js. No uploads, no tracking.</p>
   </footer>
 </body>
 </html>
