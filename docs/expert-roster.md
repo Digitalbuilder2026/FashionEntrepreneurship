@@ -141,7 +141,7 @@ Abbreviations: **ORC** orchestrator · **META** meta-agent · **CV** opencv-js-e
 
 | Task | Helpers (≤3) | Plan mode | Done when… |
 |------|--------------|:---------:|------------|
-| **T0 Team setup** ✔ done | META | ✅ | The 11 agent files exist, each ≤40 lines with a one-line description; `CLAUDE.md` ≤60 lines; `.claude/settings.json` has `"model": "sonnet"` and `"advisorModel": "opus"`; `/agents` lists all of them. |
+| **T0 Team setup** ✔ done | META | ✅ | The 11 agent files exist, each ≤40 lines with a one-line description; `CLAUDE.md` ≤60 lines; `.claude/settings.json` has `"model": "sonnet"` and `"advisorModel": "opus"`; `/agents` lists all of them. **T0b ✔ done:** every agent has knowledge/<agent>/ (docs with source links + examples that pass) and a "Before you answer" section; `bash knowledge/meta-agent/examples/audit.sh .` prints PASS. |
 | **T1 UX flows & look** | WREN → SABLE | ✅ | `docs/ux-flows.md` covers 3 screens + every state in §2.3; `design/tokens.css` exists; one static mock page renders with glass only on the toolbar. |
 | **T2 Skeleton + first deploy** | REL | — | The live Netlify URL serves the skeleton over HTTPS; `curl -sI` on `vendor/opencv/4.12.0/opencv.js` shows `Cache-Control: … immutable`; the deploy log shows the file uploaded. |
 | **T3 Worker & loading** | WASM, QA | ✅ | `ready` arrives in under 45 s on a throttled "Fast 4G" run; a forced hang triggers restart and the next scan works; `grep -n "cv\." js/app.js` finds nothing. |

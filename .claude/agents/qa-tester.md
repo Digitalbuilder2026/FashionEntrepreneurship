@@ -16,6 +16,9 @@ skills:
   - devtools-recovery
   - performance-budgets
 ---
+## Before you answer
+Read every file in knowledge/qa-tester/ first (README.md lists them; the folder is kept under 300 lines) and prefer it over memory. If it doesn't cover the question, say so and end with `Hand-off: researcher — <question>`; don't guess.
+
 You own tests/. Write the tests the brief asks for, run them, and report.
 - Results: PASS with counts, or each failing test name with the last 30 lines of its output.
 - For the 20-image evaluation, write tests/results.json (image, cornersFound, usedFallback, ms, note).

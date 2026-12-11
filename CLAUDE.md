@@ -19,7 +19,9 @@ The session runs as the **orchestrator** (set in .claude/settings.json). It plan
 | docs-evaluation-writer | Sonnet | how-it-works.html, README.md, deliverables/ |
 | researcher | Haiku | read-only lookups |
 
-Each agent's knowledge is in .claude/skills/, preloaded through its `skills:` field.
+Each agent has two kinds of knowledge:
+- **Skills** (.claude/skills/): short rules, preloaded through its `skills:` field.
+- **Its own brain** (knowledge/<agent>/): docs/ notes from the official documentation with source links, plus examples/ that were run and pass. Every agent reads its folder first ("Before you answer") and prefers it over memory. Each folder is ≤300 lines so this stays cheap.
 
 ## How work flows
 - The orchestrator **runs experts in parallel** when their files don't overlap, **at most 3 at once** (enforced in settings). Dependent work runs in sequence.
