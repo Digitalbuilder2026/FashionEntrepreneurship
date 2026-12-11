@@ -38,6 +38,8 @@ Backend/API engineer, database administrator (no server DB), DevOps/Kubernetes, 
 
 ## 2. Skills, and which agents share them
 
+> Built as files: 11 agents in `.claude/agents/`, 22 skills in `.claude/skills/` (S1–S21 below plus `team-protocol`, the hand-off and reply rules preloaded into every expert). Team guide: `CLAUDE.md`.
+
 Abbreviations: **ORC** orchestrator · **META** meta-agent · **CV** opencv-js-expert · **WASM** wasm-expert · **IDB** indexeddb-expert · **SABLE** UI designer · **WREN** UX designer · **QA** qa-tester · **REL** netlify-release · **DOC** docs-evaluation-writer · **RES** researcher
 
 ### 2.1 Skill definitions
@@ -139,7 +141,7 @@ Abbreviations: **ORC** orchestrator · **META** meta-agent · **CV** opencv-js-e
 
 | Task | Helpers (≤3) | Plan mode | Done when… |
 |------|--------------|:---------:|------------|
-| **T0 Team setup** | META | ✅ | The 10 agent files exist, each ≤40 lines with a one-line description; `CLAUDE.md` ≤60 lines; `.claude/settings.json` has `"model": "sonnet"` and `"advisorModel": "opus"`; `/agents` lists all of them. |
+| **T0 Team setup** ✔ done | META | ✅ | The 11 agent files exist, each ≤40 lines with a one-line description; `CLAUDE.md` ≤60 lines; `.claude/settings.json` has `"model": "sonnet"` and `"advisorModel": "opus"`; `/agents` lists all of them. |
 | **T1 UX flows & look** | WREN → SABLE | ✅ | `docs/ux-flows.md` covers 3 screens + every state in §2.3; `design/tokens.css` exists; one static mock page renders with glass only on the toolbar. |
 | **T2 Skeleton + first deploy** | REL | — | The live Netlify URL serves the skeleton over HTTPS; `curl -sI` on `vendor/opencv/4.12.0/opencv.js` shows `Cache-Control: … immutable`; the deploy log shows the file uploaded. |
 | **T3 Worker & loading** | WASM, QA | ✅ | `ready` arrives in under 45 s on a throttled "Fast 4G" run; a forced hang triggers restart and the next scan works; `grep -n "cv\." js/app.js` finds nothing. |

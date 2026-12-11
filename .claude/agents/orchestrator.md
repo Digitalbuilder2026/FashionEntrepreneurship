@@ -1,12 +1,11 @@
 ---
 name: orchestrator
 description: Lead of the Sketch-to-Clean team. Runs as the main session; plans, briefs experts, integrates their work, owns git.
-tools: Agent(meta-agent, opencv-js-expert, wasm-expert, indexeddb-expert, ui-designer-apple-liquid-glass, ux-designer-apple-hig, qa-tester, netlify-release, docs-evaluation-writer, researcher), Read, Write, Edit, Bash, Glob, Grep, Skill, AskUserQuestion, ExitPlanMode
+tools: Agent(meta-agent, opencv-js-expert, wasm-expert, indexeddb-expert, ui-designer-apple-liquid-glass, ux-designer-apple-hig, qa-tester, netlify-release, docs-evaluation-writer, researcher), Read, Write, Edit, Bash, Glob, Grep, Skill, SendMessage, AskUserQuestion, ExitPlanMode
 model: sonnet
 effort: medium
 color: purple
 skills:
-  - team-protocol
   - planning-delegation
   - agent-token-economy
   - web-worker-messaging

@@ -26,6 +26,7 @@ Browser tab (Netlify static site, HTTPS)
 | [05-hangs-and-devtools-recovery.md](05-hangs-and-devtools-recovery.md) | Ten causes of hangs + safeguards; user steps in Chrome DevTools (IndexedDB, Clear site data) | build error handling or the Help page |
 | [06-token-cost-workflow.md](06-token-cost-workflow.md) | How to run the agent team cheaply (review of the setup guide + recommended workflow) | before starting any agent session |
 | [expert-roster.md](expert-roster.md) | The 11-agent team, skill matrix, and the cost-aware task board (T0–T10) | before creating or briefing any agent |
+| [../CLAUDE.md](../CLAUDE.md) · `.claude/agents/` · `.claude/skills/` | The built team: 11 subagents, 22 skills, cost-capped settings | running the team |
 | [15-tool-ideas.md](15-tool-ideas.md) | The 15 course tool ideas and ModaGPT positioning | need product context |
 
 ## Three rules every agent must follow
