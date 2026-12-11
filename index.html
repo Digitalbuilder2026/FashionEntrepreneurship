@@ -7,6 +7,8 @@
   <meta name="description" content="Turn a photo of a sketchbook page into clean line art. Runs in your browser; photos never leave your device.">
   <link rel="stylesheet" href="design/tokens.css">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <script src="js/theme.js"></script>
   <script type="module" src="js/app.js"></script>
 </head>
 <body data-state="loading-cv">
@@ -17,6 +19,17 @@
       <a href="#library">Library</a>
       <a href="how-it-works.html">How it works</a>
       <a href="resources.html">Resources</a>
+      <label class="theme-picker">
+        <span>Theme</span>
+        <select id="theme" name="theme">
+          <option value="default">Default</option>
+          <option value="atelier">Atelier</option>
+          <option value="noir">Runway Noir</option>
+          <option value="techpack">Tech Pack</option>
+          <option value="moodboard">Moodboard</option>
+          <option value="editorial">Editorial</option>
+        </select>
+      </label>
     </nav>
   </header>
 
