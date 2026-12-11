@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sketch-to-Clean — portfolio-ready line art</title>
+  <meta name="description" content="Turn a photo of a sketchbook page into clean line art. Runs in your browser; photos never leave your device.">
+  <link rel="stylesheet" href="design/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-state="loading-cv">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="toolbar" class="glass">
+    <h1 class="brand"><a href="./">Sketch-to-Clean</a></h1>
+    <nav aria-label="Main">
+      <a href="#library">Library</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="capture" aria-labelledby="capture-title">
+      <h2 id="capture-title">Turn a sketch into clean line art</h2>
+      <p class="lede">Photograph a sketchbook page. We find the page, straighten it and clean the lines — on this device.</p>
+      <div class="actions">
+        <label class="button primary" for="file-take">Take photo</label>
+        <input id="file-take" class="visually-hidden" type="file" accept="image/*" capture="environment">
+        <label class="button" for="file-choose">Choose photo</label>
+        <input id="file-choose" class="visually-hidden" type="file" accept="image/*">
+        <button id="sample" class="button" type="button">Try a sample</button>
+      </div>
+    </section>
+
+    <div id="status" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="status-text">Getting the scanner ready…</span>
+      <button id="retry" class="button" type="button" hidden>Try again</button>
+    </div>
+
+    <section id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Your clean line art</h2>
+      <div class="compare">
+        <figure><img id="img-before" alt="Original photo"><figcaption>Before</figcaption></figure>
+        <figure><img id="img-after" alt="Cleaned line art"><figcaption>After</figcaption></figure>
+      </div>
+      <p id="review-note" class="note" hidden></p>
+      <label for="scan-name">Name</label>
+      <input id="scan-name" type="text" autocomplete="off" maxlength="80">
+      <div class="actions">
+        <button id="save" class="button primary" type="button">Save to Library</button>
+        <a id="download" class="button" download="sketch.png">Download PNG</a>
+        <button id="again" class="button" type="button">Scan another</button>
+      </div>
+    </section>
+
+    <section id="library" aria-labelledby="library-title">
+      <h2 id="library-title">Library</h2>
+      <p id="library-empty" class="note">Scans you save appear here. They stay on this device.</p>
+      <ul id="library-grid" class="grid"></ul>
+    </section>
+
+    <section id="settings" aria-labelledby="settings-title">
+      <h2 id="settings-title">Trouble?</h2>
+      <p class="note">If the app gets stuck, reset it. This deletes every saved scan on this device.</p>
+      <button id="reset" class="button destructive" type="button">Reset app data</button>
+      <p id="storage-note" class="note"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Runs entirely in your browser with OpenCV.js. No uploads, no tracking.</p>
+  </footer>
+</body>
+</html>
