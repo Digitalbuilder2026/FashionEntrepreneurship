@@ -6,7 +6,13 @@ const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
-const ROOT = path.resolve(__dirname, '..');
+const REPO = path.resolve(__dirname, '..');
+// Behave like Netlify: run [build] command, then serve the [build] publish folder.
+const TOML = fs.readFileSync(path.join(REPO, 'netlify.toml'), 'utf8');
+const buildVal = (k) => { const m = TOML.match(new RegExp('^\\s*' + k + '\\s*=\\s*"((?:[^"\\\\]|\\\\.)*)"', 'm')); return m ? m[1] : ''; };
+const BUILD = buildVal('command'), PUBLISH = buildVal('publish') || '.';
+if (BUILD) require('child_process').execSync(BUILD, { cwd: REPO, stdio: 'ignore', shell: '/bin/bash' });
+const ROOT = path.resolve(REPO, PUBLISH);
 const PORT = parseInt(process.argv[2] || '8888', 10);
 
 const MIME = {
@@ -63,7 +69,7 @@ function globToRegExp(glob) {
   return new RegExp('^' + esc + '$');
 }
 
-const rules = parseHeaderRules(fs.readFileSync(path.join(ROOT, 'netlify.toml'), 'utf8'))
+const rules = parseHeaderRules(TOML)
   .map((r) => ({ re: globToRegExp(r.for), values: r.values }));
 
 // Headers for a URL path: matching rules apply in file order; repeated names are concatenated with ", ".

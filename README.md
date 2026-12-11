@@ -31,7 +31,7 @@ No uploads, no accounts, no tracking. Photos are processed and stored only in yo
 ## Run locally
 
 ```
-node tests/serve-netlify.js 8888     # applies the production headers from netlify.toml
+node tests/serve-netlify.js 8888     # like Netlify: builds dist/ and applies the production headers
 python3 -m http.server 8888          # plain static server, no headers
 ```
 
@@ -40,8 +40,9 @@ Open http://localhost:8888.
 ## Deploy to Netlify
 
 1. Push the repo to GitHub, then in Netlify choose Add new site, Import an existing project, and pick the repo.
-2. Publish directory: `.` Build command: leave empty. (`netlify.toml` already says this.)
-3. Or drag the project folder onto Netlify's manual deploy page.
+2. Leave the build settings to `netlify.toml`: its build command copies only the app files into `dist/`, and Netlify publishes `dist/`. Planning files (`docs/`, `knowledge/`, `.claude/`, `deliverables/`, `tests/`) stay in the repo and are not on the live site.
+3. Pushes that change only those planning files (or README/CLAUDE.md) skip the deploy, via the `ignore` rule in `netlify.toml`. Any app change deploys as usual.
+4. Manual alternative: run the build command from `netlify.toml`, then drag the `dist/` folder onto Netlify's manual deploy page.
 
 ## Notes
 
