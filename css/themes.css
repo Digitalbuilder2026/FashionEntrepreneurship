@@ -3,8 +3,8 @@
    Glass stays on #toolbar only (via --glass-* tokens); solid fallbacks at the bottom. */
 
 /* ---------- Shared: theme picker (works in every theme, and with none) ---------- */
-.theme-picker { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); }
-.theme-picker label { font-size: .85rem; font-weight: 600; color: var(--text); white-space: nowrap; }
+.theme-picker { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); margin-inline-start: auto; white-space: nowrap; }
+.theme-picker span { font-size: .85rem; font-weight: 600; color: var(--text); white-space: nowrap; }
 .theme-picker select {
   min-height: var(--target); min-width: 120px; padding: 0 12px; font: inherit; font-size: .95rem; font-weight: 600;
   color: var(--text); background: var(--surface); border: 1px solid var(--text-2); border-radius: 12px; cursor: pointer;
@@ -193,4 +193,13 @@ html[data-theme="editorial"] .compare img { border-radius: 0; border: 1px solid 
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   html[data-theme] { --glass-bg: var(--solid-nav); }
+}
+
+/* Phones: the toolbar wraps to 3 rows, so it scrolls away instead of sticking. "Theme" stays in the accessible name, only hidden visually. */
+@media (max-width: 599px) {
+  #toolbar { position: static; }
+  section[id], #status { scroll-margin-top: 1rem; }
+  #toolbar nav a { padding: 0 9px; font-size: .9rem; }
+  .theme-picker { gap: 0; }
+  .theme-picker span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }

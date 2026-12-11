@@ -18,6 +18,9 @@ Turn a phone photo of a fashion sketch into clean, flattened black-on-white line
 | Web Worker | Runs OpenCV off the main thread | - | [scanner.worker.js](scanner.worker.js), [js/scanner-client.js](js/scanner-client.js) |
 | IndexedDB | Saves the library on this device | - | [js/db.js](js/db.js) |
 
+## Themes
+Pick a look from the **Theme** menu in the toolbar: Default, Atelier, Runway Noir, Tech Pack, Moodboard or Editorial. The choice is remembered on this device (Reset app data returns to Default). Themes are pure CSS in `css/themes.css` (system fonts, no images); `js/theme.js` applies the saved theme before the page draws. Test: `node tests/themes.js`.
+
 ## Privacy
 
 No uploads, no accounts, no tracking. Photos are processed and stored only in your browser. **Reset app data** on the main page deletes everything.
