@@ -4,7 +4,7 @@ Turn a phone photo of a fashion sketch into clean, flattened black-on-white line
 
 **Who it is for:** fashion students and designers who photograph sketchbook pages for portfolios.
 
-- Live site: add the Netlify URL here after the first deploy
+- Live site: https://sketchtocleanver2.netlify.app/
 - [How it works](how-it-works.html) · [Resources](resources.html) · [Project docs](docs/README.md)
 
 ## Techniques and where they live
