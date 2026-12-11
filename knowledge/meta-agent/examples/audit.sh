@@ -10,7 +10,8 @@ for a in .claude/agents/*.md; do
   [ -d "$k/docs" ] && [ -d "$k/examples" ] || { echo "MISSING $k/{docs,examples}"; fail=1; continue; }
   grep -q "knowledge/$name/" "$a" || { echo "NO 'Before you answer' pointer in $a"; fail=1; }
   n=$(find "$k" -type f -exec cat {} + | wc -l); [ "$n" -le 300 ] || over "$k (all lines)" "$n" 300
-  for d in "$k"/docs/*.md; do grep -qE '^Source.*https?://|^Sources?:' "$d" || { echo "NO SOURCE $d"; fail=1; }; done
+  b=$(find "$k" -type f -exec cat {} + | wc -c); [ "$b" -le 16000 ] || over "$k (bytes, ~4k tokens)" "$b" 16000
+  for d in "$k"/docs/*.md; do grep -qE '^Sources?:.*(https?://|No public link)' "$d" || { echo "NO SOURCE $d"; fail=1; }; done
   for s in $(sed -n '/^skills:/,/^[a-z]*:/p' "$a" | grep -oE '^\s+- [a-z0-9-]+' | awk '{print $2}'); do
     [ -f ".claude/skills/$s/SKILL.md" ] || { echo "UNKNOWN SKILL $s in $a"; fail=1; }; done
 done

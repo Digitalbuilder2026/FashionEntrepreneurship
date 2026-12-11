@@ -1,5 +1,5 @@
 # Where the official answer lives (all opened and verified Dec 2026)
-Sources: each official page in the table below (opened and checked while writing knowledge/ notes).
+Sources: the https:// link in each row below (each page was opened and checked while writing knowledge/ notes).
 Look here first; quote the page, link it. Project notes in docs/ and knowledge/ come before the web.
 
 | Topic | Official page |

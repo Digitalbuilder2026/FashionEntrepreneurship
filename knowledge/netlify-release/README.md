@@ -1,6 +1,6 @@
 # knowledge/netlify-release — read all of this before answering
 Covers: Netlify _headers rules (incl. ignored headers), caching defaults, netlify.toml.
-Size: 5 files, ~77 lines with this index (cap 300). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
+Size: 5 files, 75 lines / 6 KB with this index (cap 300 lines, 16 KB). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
 
 Files: docs/01-custom-headers.md · docs/02-caching-and-deploys.md · examples/_headers · examples/check-headers.js · examples/netlify.toml
 

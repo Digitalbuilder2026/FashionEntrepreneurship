@@ -1,6 +1,6 @@
 # knowledge/ux-designer-apple-hig — read all of this before answering
 Covers: HIG Writing, Loading, interaction Accessibility.
-Size: 6 files, ~104 lines with this index (cap 300). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
+Size: 6 files, 102 lines / 7 KB with this index (cap 300 lines, 16 KB). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
 
 Files: docs/01-hig-writing.md · docs/02-hig-loading.md · docs/03-hig-accessibility-interaction.md · examples/01-review-screen-spec.md · examples/02-errors-before-after.md · examples/03-copy-lint.js
 

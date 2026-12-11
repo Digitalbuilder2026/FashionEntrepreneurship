@@ -1,5 +1,5 @@
 # What QA proves for Sketch-to-Clean (from the assignment brief + project docs)
-Sources: assignment brief "Computer Vision Final" (course file) · project docs/05-hangs-and-devtools-recovery.md
+Sources: Computer_Vision_Final.odt from the project owner (No public link; ask the owner) · project docs/05-hangs-and-devtools-recovery.md
 
 - Brief: "Build a test set of at least 20 images with known right answers." The How it works page shows the score (accuracy, a count error, or a small confusion table) and **two images where it gets it wrong and why**.
 - Brief: must "open on the first try on a laptop and a phone, with no sign-in and no setup." Test at a phone viewport (e.g. 390×844) and a laptop one.

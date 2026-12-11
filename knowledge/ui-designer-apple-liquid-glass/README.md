@@ -1,6 +1,6 @@
 # knowledge/ui-designer-apple-liquid-glass — read all of this before answering
 Covers: HIG Materials/Liquid Glass, Color, visual Accessibility.
-Size: 6 files, ~113 lines with this index (cap 300). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
+Size: 6 files, 111 lines / 10 KB with this index (cap 300 lines, 16 KB). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
 
 Files: docs/01-hig-materials-liquid-glass.md · docs/02-hig-color.md · docs/03-hig-accessibility-visual.md · examples/01-check-glass.js · examples/01-glass-toolbar.html · examples/02-contrast-on-glass.js
 

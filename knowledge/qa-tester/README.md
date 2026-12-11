@@ -1,6 +1,6 @@
 # knowledge/qa-tester — read all of this before answering
 Covers: Playwright Library API and what the assignment requires us to measure.
-Size: 5 files, ~95 lines with this index (cap 300). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
+Size: 5 files, 94 lines / 8 KB with this index (cap 300 lines, 16 KB). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
 
 Files: docs/01-playwright-library.md · docs/02-what-to-test.md · examples/01-smoke-test.js · examples/02-heap-leak-test.js · examples/03-results-json.js
 

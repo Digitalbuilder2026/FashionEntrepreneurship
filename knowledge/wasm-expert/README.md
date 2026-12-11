@@ -1,6 +1,6 @@
 # knowledge/wasm-expert — read all of this before answering
 Covers: WebAssembly modules, Memory, instantiateStreaming + MIME, Web Workers (webassembly.org, MDN).
-Size: 7 files, ~140 lines with this index (cap 300). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
+Size: 7 files, 139 lines / 11 KB with this index (cap 300 lines, 16 KB). Prefer these notes over memory; if they don't answer, end with `Hand-off: researcher — <question>`.
 
 Files: docs/01-webassembly-basics.md · docs/02-memory.md · docs/03-streaming-and-mime.md · docs/04-web-workers.md · examples/01-streaming-mime.js · examples/02-worker-timeout-restart.js · examples/03-memory-grow-detaches.js
 

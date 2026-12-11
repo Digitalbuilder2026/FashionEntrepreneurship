@@ -1,5 +1,5 @@
 # What the course requires us to write
-Source: assignment brief "Computer Vision Final — Final Project and Presentation" (course PDF supplied by the project owner; text in the repo is a summary, re-check the PDF for exact wording)
+Source: Computer_Vision_Final.odt ("Final Project and Presentation"), uploaded by the project owner. No public link: it is not in this repo or online, so ask the owner for it before quoting exact wording. Related public course repo: https://github.com/fenago/CVFinal
 
 - **How it works page (in the app):** lists the techniques; shows the score on a test set of **≥20 images with known right answers** (accuracy, a count error, or a small confusion table); shows **two images where it gets it wrong and why**.
 - **README (public GitHub repo):** what the app does, who it is for, which techniques it uses, and **which file each technique lives in**.
